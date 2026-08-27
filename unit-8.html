@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unit 8 — Leading a Discussion</title>
+<meta name="description" content="Workplace English worksheet: facilitating a discussion, inviting contributions, summarizing and closing.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Mono:wght@400;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F7F6F2;
+  --card:#FFFFFF;
+  --ink:#191A1C;
+  --soft:#5B5F66;
+  --teal:#1F6F6B;      /* intonation */
+  --crimson:#A62B3E;   /* stress */
+  --line:#D6D3CB;
+  --tint:#ECF1F0;
+  --measure:44rem;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:"Atkinson Hyperlegible",system-ui,sans-serif;
+  font-size:17px;
+  line-height:1.6;
+}
+.wrap{max-width:var(--measure);margin:0 auto;padding:3.5rem 1.25rem 6rem}
+
+/* ---------- masthead ---------- */
+.eyebrow{
+  font-family:"IBM Plex Mono",monospace;
+  font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;
+  color:var(--soft);margin:0 0 .4rem;
+}
+h1{
+  font-family:"Instrument Serif",Georgia,serif;
+  font-weight:400;font-size:clamp(2.6rem,9vw,4.1rem);
+  line-height:1;letter-spacing:-.01em;margin:0 0 1.1rem;
+}
+.goals{margin:0 0 2rem;padding:0;list-style:none;color:var(--soft);font-size:.95rem}
+.goals li{padding-left:1.15rem;position:relative;margin-bottom:.15rem}
+.goals li::before{content:"↘";position:absolute;left:0;color:var(--teal)}
+
+/* ---------- toolbar ---------- */
+.bar{
+  display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;
+  padding:.7rem .85rem;background:var(--card);
+  border:1px solid var(--line);border-radius:2px;margin-bottom:2.5rem;
+}
+.bar p{margin:0;font-size:.8rem;color:var(--soft);flex:1 1 100%}
+button{
+  font:inherit;font-size:.82rem;
+  padding:.4rem .8rem;background:transparent;color:var(--ink);
+  border:1px solid var(--ink);border-radius:2px;cursor:pointer;
+}
+button:hover{background:var(--ink);color:var(--paper)}
+button:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+button[aria-pressed="true"]{background:var(--teal);border-color:var(--teal);color:#fff}
+
+/* ---------- sections ---------- */
+section{margin-bottom:3.25rem}
+.head{display:flex;gap:.9rem;align-items:baseline;border-bottom:2px solid var(--ink);padding-bottom:.35rem;margin-bottom:.6rem}
+.num{font-family:"Instrument Serif",serif;font-size:2rem;line-height:1;color:var(--teal)}
+.head h2{font-family:"Instrument Serif",serif;font-weight:400;font-size:1.75rem;line-height:1.1;margin:0;flex:1}
+.time{font-family:"IBM Plex Mono",monospace;font-size:.72rem;color:var(--soft);white-space:nowrap}
+.lede{color:var(--soft);font-style:italic;margin:.5rem 0 1.4rem;font-size:.95rem}
+
+/* ---------- notation key ---------- */
+table{border-collapse:collapse;width:100%;margin:0 0 1rem;font-size:.95rem}
+th,td{text-align:left;padding:.5rem .7rem;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--soft);font-family:"IBM Plex Mono",monospace;font-weight:600}
+td.sym{font-family:"IBM Plex Mono",monospace;font-weight:600;width:7.5rem;white-space:nowrap}
+
+/* ---------- transcript ---------- */
+.script{margin:0 0 1rem}
+.line{display:grid;grid-template-columns:6.4rem 1fr;gap:.6rem;padding:.28rem 0}
+.who{font-family:"IBM Plex Mono",monospace;font-size:.75rem;letter-spacing:.04em;color:var(--teal);padding-top:.3rem}
+.line.cand .who{color:var(--crimson)}
+.said{margin:0}
+.mark{display:none;color:var(--teal);font-family:"IBM Plex Mono",monospace}
+.st{font-weight:inherit}
+body.marks .mark{display:inline}
+body.marks .st{font-weight:700;color:var(--crimson);text-transform:uppercase;letter-spacing:.02em}
+
+/* ---------- prosody score (signature) ---------- */
+.score{
+  font-family:"IBM Plex Mono",monospace;font-size:.92rem;line-height:1.75;
+  background:var(--tint);border-left:2px solid var(--teal);
+  padding:.6rem .8rem;margin:.6rem 0 .9rem;
+}
+.score .sl{color:var(--teal);font-weight:600;padding:0 .12em}
+.score .up{color:var(--crimson);font-weight:600}
+.score .ar{color:var(--teal);font-weight:600;font-size:1.05em}
+
+/* ---------- questions ---------- */
+.q{margin:1.6rem 0 0}
+.q > h3{
+  font-size:1rem;margin:0 0 .2rem;
+  display:flex;gap:.55rem;align-items:baseline;
+}
+.q > h3 .qn{font-family:"IBM Plex Mono",monospace;color:var(--teal);font-size:.85rem}
+.step{margin:.7rem 0 .35rem;padding-left:1.5rem;position:relative}
+.step > .lt{position:absolute;left:0;top:0;font-family:"IBM Plex Mono",monospace;font-size:.8rem;color:var(--soft)}
+.pick{margin:.35rem 0 .35rem 1.5rem;font-family:"IBM Plex Mono",monospace;font-size:.85rem;letter-spacing:.06em}
+.opts{list-style:none;margin:.3rem 0 .3rem 1.5rem;padding:0}
+.opts li{margin:.15rem 0}
+.opts label{display:flex;gap:.55rem;align-items:flex-start;cursor:pointer;font-size:.95rem}
+.opts input{margin:.35rem 0 0;accent-color:var(--teal);width:1rem;height:1rem;flex:none}
+.inline{display:flex;flex-wrap:wrap;gap:1.4rem;margin-left:1.5rem}
+.stem{margin:.5rem 0 .1rem 1.5rem;font-size:.95rem}
+.blank{
+  display:inline-block;min-width:7rem;border-bottom:1px solid var(--ink);
+  padding:0 .3rem;font-family:"IBM Plex Mono",monospace;
+}
+
+/* ---------- writing areas ---------- */
+.write{
+  --lh:2.1rem;
+  margin:.45rem 0 .2rem;padding:0 .2rem;
+  line-height:var(--lh);min-height:calc(var(--lh)*2);
+  background-image:linear-gradient(to bottom,transparent calc(var(--lh) - 1px),var(--line) calc(var(--lh) - 1px),var(--line) var(--lh));
+  background-size:100% var(--lh);
+  outline:none;font-size:.98rem;
+}
+.write:focus{background-color:#fff}
+.write.tall{min-height:calc(var(--lh)*4)}
+.write.one{min-height:var(--lh)}
+.write.ind{margin-left:1.5rem}
+.write:empty::before{content:attr(data-hint);color:#B7B3AA}
+
+/* ---------- boxes / grids ---------- */
+.grid{border:1px solid var(--line);background:var(--card);margin:.8rem 0 .3rem}
+.grid .row{display:grid;grid-template-columns:14rem 1fr;border-bottom:1px solid var(--line)}
+.grid .row:last-child{border-bottom:0}
+.grid .lab{padding:.6rem .7rem;font-size:.88rem;border-right:1px solid var(--line);background:var(--tint)}
+.grid .fill{padding:.45rem .7rem;min-height:4.2rem;outline:none}
+.grid .fill:focus{background:#fff}
+
+.frame{background:var(--card);border:1px solid var(--line);padding:.8rem .9rem;margin:.7rem 0;font-size:.98rem;line-height:2.4}
+.ask{list-style:none;margin:.4rem 0 .6rem;padding:0}
+.ask li{padding-left:1.4rem;position:relative;margin:.3rem 0}
+.ask li::before{content:"→";position:absolute;left:0;color:var(--teal)}
+.note{font-size:.88rem;color:var(--soft);font-style:italic}
+.covered{border-top:1px dashed var(--line);padding-top:.9rem;margin-top:1.2rem}
+footer{border-top:1px solid var(--line);padding-top:1rem;color:var(--soft);font-size:.8rem}
+
+@media (max-width:520px){
+  .line{grid-template-columns:1fr;gap:0}
+  .who{padding-top:.4rem}
+  .grid .row{grid-template-columns:1fr}
+  .grid .lab{border-right:0;border-bottom:1px solid var(--line)}
+}
+@media (prefers-reduced-motion:no-preference){
+  button{transition:background .15s ease,color .15s ease}
+}
+
+/* ---------- print ---------- */
+@media print{
+  :root{--paper:#fff}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body{font-size:11pt}
+  .wrap{padding:0;max-width:none}
+  .bar,footer .hide{display:none}
+  section{break-inside:auto}
+  .sect-break{break-before:page}
+  .q,.grid,.score{break-inside:avoid}
+  .write{background-color:transparent}
+  a{text-decoration:none;color:inherit}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <p class="eyebrow">Unit 8 · Workplace English</p>
+  <h1>Leading a Discussion</h1>
+  <ul class="goals">
+    <li>Facilitate a group discussion</li>
+    <li>Invite and manage contributions</li>
+    <li>Summarize and close with authority</li>
+  </ul>
+
+  <div class="bar">
+    <button id="toggleMarks" aria-pressed="false">Show the marks</button>
+    <button id="printBtn">Print</button>
+    <button id="clearBtn">Clear answers</button>
+    <p>Type straight into the ruled areas — your answers save in this browser. Turn the marks on after the first listening.</p>
+  </div>
+</header>
+
+<!-- ===== key ===== -->
+<section aria-labelledby="key">
+  <div class="head"><h2 id="key">How to mark the transcripts</h2></div>
+  <p class="lede">Use these symbols whenever an activity asks you to mark a line.</p>
+  <table>
+    <thead><tr><th>Symbol</th><th>What it means</th></tr></thead>
+    <tbody>
+      <tr><td class="sym">/</td><td>Short pause — the end of one thought group</td></tr>
+      <tr><td class="sym">↗</td><td>Rising intonation — a real question, inviting an answer</td></tr>
+      <tr><td class="sym">↘</td><td>Falling intonation — confident, finished, closing</td></tr>
+      <tr><td class="sym">CAPITALS</td><td>The stressed word or syllable</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ===== 1 ===== -->
+<section aria-labelledby="s1">
+  <div class="head"><span class="num">1</span><h2 id="s1">Listen In</h2><span class="time">~5 min</span></div>
+  <p class="lede">Your teacher will read this conversation aloud. Listen for meaning only — leave the marks turned off.</p>
+
+  <div class="script">
+    <div class="line"><span class="who">Facilitator</span><p class="said">I'd like to open with a question that might be uncomfortable. <span class="mark">/ </span>What makes a community? <span class="mark">↗</span></p></div>
+    <div class="line cand"><span class="who">Participant A</span><p class="said">I think it's shared history. <span class="mark">/ </span>People who have been through something together.</p></div>
+    <div class="line"><span class="who">Facilitator</span><p class="said">That's one view. <span class="mark">/ </span>Rosa, <span class="mark">/ </span>you look like you want to add something. <span class="mark">↗</span></p></div>
+    <div class="line cand"><span class="who">Rosa</span><p class="said">I'd say it's shared <span class="st">interest</span> — <span class="mark">/ </span>not necessarily shared past.</p></div>
+    <div class="line cand"><span class="who">Participant B</span><p class="said">Can I jump in? <span class="mark">/ </span>I think it might be both. <span class="mark">/ </span>And something more — <span class="mark">/ </span>shared investment in the future.</p></div>
+    <div class="line"><span class="who">Facilitator</span><p class="said">I like that framing. <span class="mark">/ </span>Let me push on it, <span class="st">though</span>. <span class="mark">/ </span>Can you have shared investment without shared history? <span class="mark">↗</span></p></div>
+    <div class="line cand"><span class="who">Rosa</span><p class="said">Yes. <span class="mark">/ </span>I'm proof of that. <span class="mark">/ </span>I've been here three years. <span class="mark">/ </span>This is my community.</p></div>
+    <div class="line"><span class="who">Facilitator</span><p class="said">What I'm hearing is this: <span class="mark">/ </span>community is not <span class="st">inherited</span> — <span class="mark">/ </span>it's <span class="st">built</span>. <span class="mark">↘</span> Does that resonate? <span class="mark">↗</span></p></div>
+    <div class="line cand"><span class="who">All</span><p class="said">(general agreement)</p></div>
+    <div class="line"><span class="who">Facilitator</span><p class="said">Good. <span class="mark">/ </span>Let's take that as our working definition <span class="mark">/ </span>and see where it leads us. <span class="mark">↘</span></p></div>
+  </div>
+
+  <div class="q">
+    <h3><span class="qn">✓</span> Check you understood</h3>
+    <div class="stem">a) What question does the facilitator open with?</div>
+    <div class="write one ind" contenteditable="true" data-k="s1a"></div>
+    <div class="stem">b) Participant A and Rosa disagree. What is the difference between their two answers?</div>
+    <div class="write one ind" contenteditable="true" data-k="s1b"></div>
+    <div class="stem">c) What working definition does the group finish with?</div>
+    <div class="write one ind" contenteditable="true" data-k="s1c"></div>
+  </div>
+</section>
+
+<!-- ===== 2 ===== -->
+<section class="sect-break" aria-labelledby="s2">
+  <div class="head"><span class="num">2</span><h2 id="s2">Notice It</h2><span class="time">~15 min</span></div>
+  <p class="lede">Listen again and focus on how it sounds. Do each step in order — say the lines out loud before you write.</p>
+
+  <div class="q">
+    <h3><span class="qn">01</span> The summary</h3>
+    <p class="score">What I'm hearing is this: <span class="sl">/</span> community is not <span class="up">INHERITED</span> — <span class="sl">/</span> it's <span class="up">BUILT</span>. <span class="ar">↘</span></p>
+    <div class="step"><span class="lt">a)</span> Say the line twice: first in <strong>one breath with no pauses</strong>, then <strong>pausing at every /</strong>. Which sounds like a conclusion?</div>
+    <ul class="opts">
+      <li><label><input type="checkbox" data-k="q1a1"> One breath</label></li>
+      <li><label><input type="checkbox" data-k="q1a2"> With pauses</label></li>
+    </ul>
+    <div class="step"><span class="lt">b)</span> Two words are stressed because they are opposites:</div>
+    <div class="stem">not <span class="blank" contenteditable="true" data-k="q1b1"></span> — but <span class="blank" contenteditable="true" data-k="q1b2"></span></div>
+    <div class="step"><span class="lt">c)</span> The facilitator begins “What I'm hearing is this…” instead of “I think…”. Tick why:</div>
+    <ul class="opts">
+      <li><label><input type="checkbox" data-k="q1c1"> It gives the idea back to the group, so it is the group's conclusion, not the facilitator's opinion.</label></li>
+      <li><label><input type="checkbox" data-k="q1c2"> It sounds more polite than “I think.”</label></li>
+      <li><label><input type="checkbox" data-k="q1c3"> It shows the facilitator was listening but does not know the answer.</label></li>
+    </ul>
+  </div>
+
+  <div class="q">
+    <h3><span class="qn">02</span> The invitation</h3>
+    <p class="score">Rosa, <span class="sl">/</span> you look like you want to add something. <span class="ar">↗</span></p>
+    <div class="step"><span class="lt">a)</span> Say the line two ways — rising ↗ at the end, then falling ↘. Which one is an invitation?</div>
+    <ul class="opts">
+      <li><label><input type="checkbox" data-k="q2a1"> Rising ↗</label></li>
+      <li><label><input type="checkbox" data-k="q2a2"> Falling ↘</label></li>
+    </ul>
+    <div class="step"><span class="lt">b)</span> Now say the falling ↘ version again. Tick what it sounds like:</div>
+    <ul class="opts">
+      <li><label><input type="checkbox" data-k="q2b1"> An invitation</label></li>
+      <li><label><input type="checkbox" data-k="q2b2"> An order</label></li>
+      <li><label><input type="checkbox" data-k="q2b3"> A complaint</label></li>
+    </ul>
+    <div class="step"><span class="lt">c)</span> Write the same invitation to the person next to you. Use their name.</div>
+    <div class="stem"><span class="blank" contenteditable="true" data-k="q2c1"></span>, / you look like you want to <span class="blank" style="min-width:11rem" contenteditable="true" data-k="q2c2"></span>. <span style="color:var(--teal)">↗</span></div>
+  </div>
+
+  <div class="q">
+    <h3><span class="qn">03</span> The push</h3>
+    <p class="score">I like that framing. <span class="sl">/</span> Let me push on it, <span class="up">THOUGH</span>. <span class="sl">/</span> Can you have shared investment without shared history? <span class="ar">↗</span></p>
+    <div class="step"><span class="lt">a)</span> Say both out loud: “Let me push on it.” and “Let me push on it, though.” Which is softer?</div>
+    <ul class="opts">
+      <li><label><input type="checkbox" data-k="q3a1"> Without “though”</label></li>
+      <li><label><input type="checkbox" data-k="q3a2"> With “though”</label></li>
+    </ul>
+    <div class="step"><span class="lt">b)</span> Tick what “though” does at the end of the sentence:</div>
+    <ul class="opts">
+      <li><label><input type="checkbox" data-k="q3b1"> It disagrees, but keeps the door open — the speaker still wants an answer.</label></li>
+      <li><label><input type="checkbox" data-k="q3b2"> It ends the discussion.</label></li>
+      <li><label><input type="checkbox" data-k="q3b3"> It tells the other person they were wrong.</label></li>
+    </ul>
+    <div class="step"><span class="lt">c)</span> Someone says something you disagree with. Soften this reply:</div>
+    <div class="stem">Blunt: “That's not right.”</div>
+    <div class="stem">Softer: “I like that. / Let me push on it, though. / Can you <span class="blank" style="min-width:12rem" contenteditable="true" data-k="q3c"></span>?” <span style="color:var(--teal)">↗</span></div>
+  </div>
+</section>
+
+<!-- ===== 3 ===== -->
+<section class="sect-break" aria-labelledby="s3">
+  <div class="head"><span class="num">3</span><h2 id="s3">Pronunciation Focus</h2><span class="time">~10 min</span></div>
+  <p class="lede">Questions, invitations and summaries.</p>
+  <p>A facilitator uses three patterns. Rising ↗ opens the floor: it says “I want to hear you.” Falling ↘ closes: it says “this part is settled.” A summary starts falling and stays level — it is a statement of what the group decided, not a new opinion. Moving between the three is how you control the energy and direction of a discussion.</p>
+
+  <table>
+    <thead><tr><th>Marked example</th><th>What to notice</th></tr></thead>
+    <tbody>
+      <tr><td>What makes a community? ↗</td><td>Open question — rising. A real question, and the group can hear that it is real.</td></tr>
+      <tr><td>Does that resonate? ↗</td><td>Checking question — rising. It invites the group to correct you before you move on.</td></tr>
+      <tr><td>What I'm hearing is this: ↘ / ___.</td><td>Summary — falling. Authoritative, not tentative. Do not let your voice rise here.</td></tr>
+      <tr><td>Let's take that as our working definition. ↘</td><td>Close — falling. The topic is settled and the discussion moves on.</td></tr>
+    </tbody>
+  </table>
+
+  <p><strong>Practise aloud.</strong> Read each line three times. Underneath, rewrite it with the stressed syllables in CAPITALS and ↗ or ↘ at the end of each thought group.</p>
+  <div class="stem">I'd like to open with a question that might be uncomfortable.</div>
+  <div class="write one ind" contenteditable="true" data-k="p1"></div>
+  <div class="stem">______, / you look like you want to add something.</div>
+  <div class="write one ind" contenteditable="true" data-k="p2"></div>
+  <div class="stem">Let me push on that, though. / Can you say more?</div>
+  <div class="write one ind" contenteditable="true" data-k="p3"></div>
+  <div class="stem">What I'm hearing is this: / ______.</div>
+  <div class="write one ind" contenteditable="true" data-k="p4"></div>
+  <div class="stem">Let's take that as our working definition.</div>
+  <div class="write one ind" contenteditable="true" data-k="p5"></div>
+</section>
+
+<!-- ===== 4 ===== -->
+<section class="sect-break" aria-labelledby="s4">
+  <div class="head"><span class="num">4</span><h2 id="s4">Speaking Task A — Facilitate a Discussion</h2><span class="time">20 min</span></div>
+  <p class="lede">Groups of four or five. Topic: what does civic participation mean for immigrants in Worcester? Rotate the facilitator every 4 minutes so everyone leads once.</p>
+  <p><strong>Roles:</strong> one facilitator · two or three participants · one observer, who fills in the sheet below.</p>
+
+  <p><strong>Step 1 — Facilitator: write your opening question before you start (1 minute).</strong></p>
+  <div class="frame">“I'd like to start with a question that might be uncomfortable: <span class="blank" style="min-width:18rem" contenteditable="true" data-k="open8"></span>?” <span style="color:var(--teal)">↗</span></div>
+
+  <p><strong>Step 2 — Facilitate (4 minutes).</strong> Tick each move as you use it. Try to use all five.</p>
+  <ul class="opts">
+    <li><label><input type="checkbox" data-k="m1"> <span><strong>Open</strong> — “I'd like to start with a question that might be uncomfortable: ___” ↗</span></label></li>
+    <li><label><input type="checkbox" data-k="m2"> <span><strong>Invite by name</strong> — “___, you look like you want to add something.” ↗</span></label></li>
+    <li><label><input type="checkbox" data-k="m3"> <span><strong>Push</strong> — “Let me push on that, though. Can you ___?” ↗</span></label></li>
+    <li><label><input type="checkbox" data-k="m4"> <span><strong>Summarize</strong> — “What I'm hearing is this: ___. Does that resonate?” ↘ then ↗</span></label></li>
+    <li><label><input type="checkbox" data-k="m5"> <span><strong>Close</strong> — “Let's take that as our working point and see where it leads.” ↘</span></label></li>
+  </ul>
+
+  <p><strong>Step 3 — Observer sheet.</strong> Make one mark every time a person speaks. Write the facilitator's actual words in the boxes.</p>
+  <div class="grid">
+    <div class="row"><div class="lab">Who spoke, and how often? (one mark per turn)</div><div class="fill" contenteditable="true" data-k="ob1"></div></div>
+    <div class="row"><div class="lab">The exact words used to invite a quiet person in.</div><div class="fill" contenteditable="true" data-k="ob2"></div></div>
+    <div class="row"><div class="lab">The exact words of the summary. Did the voice fall ↘ at the end?</div><div class="fill" contenteditable="true" data-k="ob3"></div></div>
+    <div class="row"><div class="lab">Who spoke least? What could the facilitator have done to bring them in?</div><div class="fill" contenteditable="true" data-k="ob4"></div></div>
+  </div>
+</section>
+
+<!-- ===== 5 ===== -->
+<section class="sect-break" aria-labelledby="s5">
+  <div class="head"><span class="num">5</span><h2 id="s5">Speaking Task B — Facilitation in Your Life</h2><span class="time">15 min</span></div>
+  <p class="lede">In pairs. Think of a time you had to lead a group — at work, in your community, or at home. Tell your partner about it.</p>
+
+  <div class="step"><span class="lt">a)</span> Tick the group you are thinking of:</div>
+  <ul class="opts">
+    <li><label><input type="checkbox" data-k="g1"> A team or shift at work</label></li>
+    <li><label><input type="checkbox" data-k="g2"> A community, church or neighbourhood group</label></li>
+    <li><label><input type="checkbox" data-k="g3"> A family conversation or decision</label></li>
+    <li><label><input type="checkbox" data-k="g4"> A class, training or study group</label></li>
+    <li><label><input type="checkbox" data-k="g5"> Other: <span class="blank" style="min-width:12rem" contenteditable="true" data-k="g5t"></span></label></li>
+  </ul>
+
+  <div class="step"><span class="lt">b)</span> Tick what was hardest about managing that conversation:</div>
+  <ul class="opts">
+    <li><label><input type="checkbox" data-k="h1"> One person would not stop talking.</label></li>
+    <li><label><input type="checkbox" data-k="h2"> Nobody would say anything.</label></li>
+    <li><label><input type="checkbox" data-k="h3"> The group went off the topic.</label></li>
+    <li><label><input type="checkbox" data-k="h4"> People disagreed and it got tense.</label></li>
+    <li><label><input type="checkbox" data-k="h5"> I did not know how to end it.</label></li>
+  </ul>
+
+  <div class="step"><span class="lt">c)</span> Tell your partner what you actually did. Then tick the phrase from this unit that would have helped:</div>
+  <ul class="opts">
+    <li><label><input type="checkbox" data-k="f1"> <span>“___, you look like you want to add something.” ↗ — to bring a quiet person in</span></label></li>
+    <li><label><input type="checkbox" data-k="f2"> <span>“Let me push on that, though.” ↗ — to challenge without a fight</span></label></li>
+    <li><label><input type="checkbox" data-k="f3"> <span>“What I'm hearing is this: ___. Does that resonate?” ↘ — to stop the circling</span></label></li>
+    <li><label><input type="checkbox" data-k="f4"> <span>“Let's take that as our working point and see where it leads.” ↘ — to close and move on</span></label></li>
+  </ul>
+
+  <p style="margin-top:1.2rem"><strong>After you speak:</strong> summarise in 1–2 sentences what you told your partner.</p>
+  <div class="write" contenteditable="true" data-k="b5sum"></div>
+
+  <p style="margin-top:1.2rem"><strong>Now write one opening question</strong> for a discussion on a topic you care about. It should be open — not answerable with yes or no — and a little uncomfortable.</p>
+  <div class="frame">“I'd like to start with a question that might be uncomfortable: <span class="blank" style="min-width:20rem" contenteditable="true" data-k="b5q"></span>?” <span style="color:var(--teal)">↗</span></div>
+  <p class="note">Read it aloud to your partner. Does your voice rise ↗ at the end? If it falls, it sounds like you already have the answer.</p>
+</section>
+
+<!-- ===== 6 ===== -->
+<section class="sect-break" aria-labelledby="s6">
+  <div class="head"><span class="num">6</span><h2 id="s6">Listen &amp; Respond</h2><span class="time">~15 min</span></div>
+  <p class="lede">Your teacher will read a second conversation twice. Take notes as you listen — do not read the transcript below until your teacher says so.</p>
+
+  <p><strong>Your notes</strong></p>
+  <div class="write tall" contenteditable="true" data-k="n1"></div>
+
+  <div class="covered">
+    <p><strong>Transcript — read this only after the second listening.</strong></p>
+    <div class="script">
+      <div class="line"><span class="who">Facilitator</span><p class="said">Before we close, I want to try something. I'm going to summarize what I heard today — and I'd like you to tell me if I've got it right.</p></div>
+      <div class="line"><span class="who">Facilitator</span><p class="said">We started with the question of whether diversity training works. <span class="mark">/ </span>And I think the honest answer we arrived at is: <span class="mark">/ </span>it depends on <span class="st">how</span> it's done, <span class="mark">/ </span>and <span class="st">who</span> has the power to design it.</p></div>
+      <div class="line"><span class="who">Facilitator</span><p class="said">We agreed that mandatory participation without structural change <span class="mark">/ </span>tends to produce resentment rather than understanding.</p></div>
+      <div class="line"><span class="who">Facilitator</span><p class="said">And we found some unexpected common ground: <span class="mark">/ </span>everyone in this room believes <span class="mark">/ </span>that inclusion is worth pursuing. <span class="mark">/ </span>We just disagree on the <span class="st">method</span>. <span class="mark">↘</span></p></div>
+      <div class="line"><span class="who">Facilitator</span><p class="said">Is that a fair summary? <span class="mark">↗</span></p></div>
+      <div class="line cand"><span class="who">Participants</span><p class="said">(murmured agreement)</p></div>
+      <div class="line"><span class="who">Facilitator</span><p class="said">Good. That's a real conversation. <span class="mark">/ </span>Thank you. <span class="mark">↘</span></p></div>
+    </div>
+  </div>
+
+  <div class="q">
+    <h3><span class="qn">01</span> The three parts of a summary</h3>
+    <div class="step"><span class="lt">a)</span> A good summary has three parts. Fill in each one from the transcript.</div>
+    <div class="grid">
+      <div class="row"><div class="lab">The question we started with</div><div class="fill" contenteditable="true" data-k="sum1"></div></div>
+      <div class="row"><div class="lab">What we agreed on</div><div class="fill" contenteditable="true" data-k="sum2"></div></div>
+      <div class="row"><div class="lab">Where we still disagree</div><div class="fill" contenteditable="true" data-k="sum3"></div></div>
+    </div>
+    <div class="step"><span class="lt">b)</span> Now join your three answers into a summary in your own words — no more than three sentences.</div>
+    <div class="write ind" contenteditable="true" data-k="sum4"></div>
+  </div>
+
+  <div class="q">
+    <h3><span class="qn">02</span> Common ground</h3>
+    <div class="step"><span class="lt">a)</span> Complete the facilitator's sentence from the transcript:</div>
+    <div class="stem">“Everyone in this room believes <span class="blank" style="min-width:14rem" contenteditable="true" data-k="cg1"></span>.</div>
+    <div class="stem">We just disagree on <span class="blank" style="min-width:14rem" contenteditable="true" data-k="cg2"></span>.”</div>
+    <div class="step"><span class="lt">b)</span> The facilitator names the agreement <em>before</em> the disagreement. Tick why that order matters:</div>
+    <ul class="opts">
+      <li><label><input type="checkbox" data-k="cg3"> It reminds the group they are on the same side before naming the split.</label></li>
+      <li><label><input type="checkbox" data-k="cg4"> It hides the disagreement.</label></li>
+      <li><label><input type="checkbox" data-k="cg5"> It makes the summary shorter.</label></li>
+    </ul>
+    <div class="step"><span class="lt">c)</span> The facilitator then asks “Is that a fair summary?” ↗ instead of just stopping. What does that question give the group?</div>
+    <div class="write one ind" contenteditable="true" data-k="cg6"></div>
+  </div>
+
+  <div class="q">
+    <h3><span class="qn">03</span> “That's a real conversation.”</h3>
+    <div class="step"><span class="lt">a)</span> Tick everything that makes a conversation <strong>real</strong> rather than performative:</div>
+    <ul class="opts">
+      <li><label><input type="checkbox" data-k="r1"> People said what they actually thought, not what the boss wanted to hear.</label></li>
+      <li><label><input type="checkbox" data-k="r2"> Everybody agreed at the end.</label></li>
+      <li><label><input type="checkbox" data-k="r3"> The disagreement was said out loud instead of hidden.</label></li>
+      <li><label><input type="checkbox" data-k="r4"> Nobody's mind changed at all.</label></li>
+      <li><label><input type="checkbox" data-k="r5"> The summary included the disagreement, not only the agreement.</label></li>
+    </ul>
+    <div class="step"><span class="lt">b)</span> This group did <strong>not</strong> reach agreement. Why does the facilitator still call it a success? Write one sentence.</div>
+    <div class="write ind" contenteditable="true" data-k="r6"></div>
+  </div>
+</section>
+
+<footer>
+  Unit 8 · Leading a Discussion — classroom worksheet.
+  <span class="hide"><a href="index.html">← Unit 7: Basic Interview Skills</a> · Answers are stored only in your own browser.</span>
+</footer>
+
+</div>
+
+<script>
+(function(){
+  var KEY = 'unit8-leading-a-discussion';
+  var store = {};
+  var canSave = true;
+  try { store = JSON.parse(localStorage.getItem(KEY) || '{}'); }
+  catch (e) { store = {}; canSave = false; }
+
+  function save(){
+    if (!canSave) return;
+    try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) { canSave = false; }
+  }
+
+  // restore + wire text areas
+  document.querySelectorAll('[contenteditable][data-k]').forEach(function(el){
+    var k = el.dataset.k;
+    if (typeof store[k] === 'string') el.textContent = store[k];
+    el.addEventListener('input', function(){ store[k] = el.textContent; save(); });
+    el.addEventListener('paste', function(e){
+      e.preventDefault();
+      var t = (e.clipboardData || window.clipboardData).getData('text');
+      document.execCommand('insertText', false, t);
+    });
+    // typing in a blank that sits inside a <label> must not toggle its checkbox
+    el.addEventListener('click', function(e){ e.stopPropagation(); });
+    el.addEventListener('mousedown', function(e){ e.stopPropagation(); });
+  });
+
+  // restore + wire checkboxes
+  document.querySelectorAll('input[type=checkbox][data-k]').forEach(function(el){
+    var k = el.dataset.k;
+    if (store[k] === true) el.checked = true;
+    el.addEventListener('change', function(){ store[k] = el.checked; save(); });
+  });
+
+  // marks toggle
+  var t = document.getElementById('toggleMarks');
+  t.addEventListener('click', function(){
+    var on = document.body.classList.toggle('marks');
+    t.setAttribute('aria-pressed', on ? 'true' : 'false');
+    t.textContent = on ? 'Hide the marks' : 'Show the marks';
+  });
+
+  document.getElementById('printBtn').addEventListener('click', function(){ window.print(); });
+
+  document.getElementById('clearBtn').addEventListener('click', function(){
+    if (!confirm('Clear every answer on this page?')) return;
+    document.querySelectorAll('[contenteditable][data-k]').forEach(function(el){ el.textContent = ''; });
+    document.querySelectorAll('input[type=checkbox][data-k]').forEach(function(el){ el.checked = false; });
+    store = {};
+    if (canSave) { try { localStorage.removeItem(KEY); } catch (e) {} }
+  });
+})();
+</script>
+</body>
+</html>
